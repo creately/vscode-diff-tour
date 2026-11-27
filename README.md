@@ -8,7 +8,7 @@ Download a prebuilt VSIX from the [latest GitHub Release](https://github.com/cre
 
 Available build:
 
-- macOS Apple Silicon: `vscode-diff-tour-0.1.7-macos-arm64.vsix`
+- macOS Apple Silicon: `vscode-diff-tour-0.1.8-macos-arm64.vsix`
 
 Release assets are platform-specific because the extension contains a native Diff Tour executable. Do not install an asset built for another operating system or architecture.
 
@@ -24,22 +24,50 @@ In VS Code:
 Or use the command line:
 
 ```bash
-code --install-extension /path/to/vscode-diff-tour-0.1.7-macos-arm64.vsix --force
+code --install-extension /path/to/vscode-diff-tour-0.1.8-macos-arm64.vsix --force
 ```
 
 ## Start
 
 1. Open a Git repository in VS Code.
 2. Run **Diff Tour: Open Dashboard in Browser**.
-3. Select **Add Codex**, **Add Claude**, or **Add Antigravity** for the agent you use, then trust its project hooks and MCP configuration.
-4. Reload the agent and start a new chat for the repository.
-5. Develop normally. For code-changing tasks, the agent calls Diff Tour before its final response and embeds the generated review in compatible MCP App clients.
+3. Select the setup button for the coding agent used in that repository.
+4. Restart or reload that agent and begin a new repository chat.
+5. Develop normally. Code-changing tasks should finish with an embedded Diff Tour review in MCP App-compatible clients.
 
-Claude Code and Codex use their repository-local MCP configurations. Claude Desktop can render the same MCP App after its local Diff Tour server is configured; 0.1.7 supplies MCP initialization instructions asking compatible hosts to complete and display the review automatically after code-changing tasks, and retains the read-only resource fallback for hosts that omit tool-result metadata. MCP tool invocation remains controlled by the host and model. Antigravity App requires v2.34 or later for inline MCP Apps; Antigravity IDE and CLI retain the plain-text result and browser-review fallback.
+## Codex
 
-The browser dashboard remains available for setup, manual review refresh, and optional Creately System Design handoff.
+1. Select **Add Codex** in the dashboard.
+2. Restart Codex or open a new chat for the repository.
+3. Open `/hooks` and trust both Diff Tour project hooks if prompted.
+4. Run a code-changing prompt. The completed response should include **Turn review**.
+5. To verify manually, ask: `Call diff_tour_status, then call diff_tour_show_review.`
 
-The extension defaults Creately System Design handoff to `https://ai.creately.com`. Change `diffTour.createlyUrl` in VS Code settings only when testing another Creately host.
+## Claude
+
+1. Select **Add Claude** in the dashboard.
+2. Restart Claude Code or Claude Desktop and open a new repository chat.
+3. Approve the project hooks and `diff_tour` MCP server if prompted.
+4. Run a code-changing prompt. The completed response should include **Turn review**.
+5. If automatic display is missed, ask: `Call diff_tour_status, then call diff_tour_show_review.`
+
+## Cursor
+
+1. Select **Add Cursor** in the dashboard.
+2. Trust the workspace, reload Cursor, and start a new Agent chat.
+3. Confirm `diff_tour` under **Cursor Settings > Tools & MCP**.
+4. Confirm `beforeSubmitPrompt` and `stop` under **Customize > Hooks**.
+5. Run a code-changing prompt. If the review is missed, check **Output > Hooks** and ask: `Call diff_tour_status, then call diff_tour_show_review.`
+
+## Google Antigravity
+
+1. Select **Add Antigravity** in the dashboard.
+2. Reload Antigravity and start a new conversation in the repository.
+3. Under **Settings > Customizations > Installed MCP Servers**, open the MCP configuration and confirm the repository's `.agents/mcp_config.json` contains `diff_tour`.
+4. Run a code-changing prompt. Compatible Antigravity App releases display **Turn review**; IDE and CLI releases without MCP Apps return a text result and browser fallback.
+5. If turns are captured but no embedded review appears, select **Add Antigravity** again to repair an older hooks-only installation, then reload Antigravity.
+
+The browser dashboard remains available for setup, manual review refresh, and optional Creately System Design handoff. The extension defaults that handoff to `https://ai.creately.com`.
 
 ## Source and releases
 
