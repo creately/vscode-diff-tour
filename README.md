@@ -20,7 +20,7 @@ Download a prebuilt VSIX from the [latest GitHub Release](https://github.com/cre
 
 Available build:
 
-- macOS Apple Silicon: `vscode-diff-tour-0.1.10-macos-arm64.vsix`
+- macOS Apple Silicon: `vscode-diff-tour-0.1.11-macos-arm64.vsix`
 
 The VSIX contains a platform-specific Diff Tour executable. Do not install an artifact built for another operating system or architecture.
 
@@ -29,7 +29,7 @@ The VSIX contains a platform-specific Diff Tour executable. Do not install an ar
 1. Open VS Code.
 2. Open the Command Palette.
 3. Select **Extensions: Install from VSIX...**.
-4. Choose `vscode-diff-tour-0.1.10-macos-arm64.vsix`.
+4. Choose `vscode-diff-tour-0.1.11-macos-arm64.vsix`.
 5. Reload VS Code when prompted.
 6. Open the Git repository where you want to use Diff Tour.
 7. Open the Command Palette and run **Diff Tour: Open Dashboard in Browser**.
@@ -37,7 +37,7 @@ The VSIX contains a platform-specific Diff Tour executable. Do not install an ar
 You can also install from a terminal:
 
 ```bash
-code --install-extension /path/to/vscode-diff-tour-0.1.10-macos-arm64.vsix --force
+code --install-extension /path/to/vscode-diff-tour-0.1.11-macos-arm64.vsix --force
 ```
 
 The dashboard automatically prepares the local system map. Under **Agent capture**, select the button matching the coding agent used for this repository.
@@ -54,7 +54,7 @@ Use this flow when VS Code holds the project and the coding work is performed in
 6. Reload Antigravity, then start a new conversation. Existing conversations may not reload new project configuration.
 7. Confirm the repository's `.agents/mcp_config.json` contains a `diff_tour` server. Some Antigravity releases also expose this through the Agent panel **... > MCP Servers > Manage MCP Servers > View raw config** or **Settings > Customizations > Installed MCP Servers**; these UI routes are optional.
 8. Run a code-changing prompt in Antigravity and allow the agent to finish normally.
-9. Antigravity App 2.34 or newer opens **Diff Tour review** in the side panel beside the conversation. IDE and CLI releases without MCP Apps return a text result and retain the browser review.
+9. Antigravity App 2.34 or newer embeds **Diff Tour review** in the conversation. IDE and CLI releases without MCP Apps return a text result and retain the browser review.
 10. Return to the Diff Tour dashboard. **Agent capture** should show at least one recorded turn, and **Open review** should be enabled.
 
 Diff Tour creates or updates these project files without replacing unrelated entries:
