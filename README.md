@@ -20,7 +20,7 @@ Download a prebuilt VSIX from the [latest GitHub Release](https://github.com/cre
 
 Available build:
 
-- macOS Apple Silicon: `vscode-diff-tour-0.1.12-macos-arm64.vsix`
+- macOS Apple Silicon: `vscode-diff-tour-0.1.13-macos-arm64.vsix`
 
 The VSIX contains a platform-specific Diff Tour executable. Do not install an artifact built for another operating system or architecture.
 
@@ -29,7 +29,7 @@ The VSIX contains a platform-specific Diff Tour executable. Do not install an ar
 1. Open VS Code.
 2. Open the Command Palette.
 3. Select **Extensions: Install from VSIX...**.
-4. Choose `vscode-diff-tour-0.1.12-macos-arm64.vsix`.
+4. Choose `vscode-diff-tour-0.1.13-macos-arm64.vsix`.
 5. Reload VS Code when prompted.
 6. Open the Git repository where you want to use Diff Tour.
 7. Open the Command Palette and run **Diff Tour: Open Dashboard in Browser**.
@@ -37,7 +37,7 @@ The VSIX contains a platform-specific Diff Tour executable. Do not install an ar
 You can also install from a terminal:
 
 ```bash
-code --install-extension /path/to/vscode-diff-tour-0.1.12-macos-arm64.vsix --force
+code --install-extension /path/to/vscode-diff-tour-0.1.13-macos-arm64.vsix --force
 ```
 
 The dashboard automatically prepares the local system map. Under **Agent capture**, select the button matching the coding agent used for this repository.
@@ -52,7 +52,7 @@ Use this flow when VS Code holds the project and the coding work is performed in
 4. Wait for the dashboard to confirm that the Antigravity hooks, skill, MCP server, and embedded-review instructions were installed.
 5. Open the same repository as a project in Antigravity.
 6. Reload Antigravity, then start a new conversation. Existing conversations may not reload new project configuration.
-7. Confirm the repository's `.agents/mcp_config.json` contains a `diff_tour` server. Some Antigravity releases also expose this through the Agent panel **... > MCP Servers > Manage MCP Servers > View raw config** or **Settings > Customizations > Installed MCP Servers**; these UI routes are optional.
+7. Open **Settings > Customizations > Installed** and confirm **MCP Servers** includes `diff_tour`. The repository's `.agents/mcp_config.json` and the global `~/.gemini/config/mcp_config.json` should both contain the same repository-bound entry.
 8. Run a code-changing prompt in Antigravity and allow the agent to finish normally.
 9. Antigravity App 2.34 or newer embeds **Diff Tour review** in the conversation. IDE and CLI releases without MCP Apps return a text result and retain the browser review.
 10. Return to the Diff Tour dashboard. **Agent capture** should show at least one recorded turn, and **Open review** should be enabled.
@@ -61,6 +61,7 @@ Diff Tour creates or updates these project files without replacing unrelated ent
 
 - `.agents/hooks.json`
 - `.agents/mcp_config.json`
+- The `diff_tour` entry in `~/.gemini/config/mcp_config.json`
 - `.agents/skills/diff-tour/SKILL.md`
 - `.agents/skills/diff-tour-completion/SKILL.md`
 - A marked Diff Tour instruction block in `AGENTS.md`
@@ -70,7 +71,7 @@ Some Antigravity releases do not display a separate Hooks page. Diff Tour verifi
 If turns are recorded but the embedded review is missing:
 
 1. Select **Add Antigravity** again to repair an older hooks-only installation.
-2. Confirm `.agents/mcp_config.json` contains `diff_tour`.
+2. Confirm `.agents/mcp_config.json` and `~/.gemini/config/mcp_config.json` contain `diff_tour`, then verify it appears under **Settings > Customizations > Installed > MCP Servers**.
 3. Reload Antigravity and start a new conversation.
 4. Ask the agent: `Call diff_tour_status, then call diff_tour_show_review.`
 
