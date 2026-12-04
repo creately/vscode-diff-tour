@@ -20,7 +20,7 @@ Download a prebuilt VSIX from the [latest GitHub Release](https://github.com/cre
 
 Available build:
 
-- macOS Apple Silicon: `vscode-diff-tour-0.1.28-macos-arm64.vsix`
+- macOS Apple Silicon: `vscode-diff-tour-0.1.30-macos-arm64.vsix`
 
 The VSIX contains a platform-specific Diff Tour executable. Do not install an artifact built for another operating system or architecture.
 
@@ -29,7 +29,7 @@ The VSIX contains a platform-specific Diff Tour executable. Do not install an ar
 1. Open VS Code.
 2. Open the Command Palette.
 3. Select **Extensions: Install from VSIX...**.
-4. Choose `vscode-diff-tour-0.1.28-macos-arm64.vsix`.
+4. Choose `vscode-diff-tour-0.1.30-macos-arm64.vsix`.
 5. Reload VS Code when prompted.
 6. Open the Git repository where you want to use Diff Tour.
 7. Open the Command Palette and run **Diff Tour: Open Dashboard in Browser**.
@@ -37,7 +37,7 @@ The VSIX contains a platform-specific Diff Tour executable. Do not install an ar
 You can also install from a terminal:
 
 ```bash
-code --install-extension /path/to/vscode-diff-tour-0.1.28-macos-arm64.vsix --force
+code --install-extension /path/to/vscode-diff-tour-0.1.30-macos-arm64.vsix --force
 ```
 
 The dashboard automatically prepares the local system map. Under **Agent capture**, select the button matching the coding agent used for this repository.
@@ -116,11 +116,11 @@ Diff Tour manages `.cursor/hooks.json`, `.cursor/mcp.json`, `.agents/skills/diff
 
 If the review does not appear, inspect **Output > Hooks**, confirm the MCP server is running, and ask: `Call diff_tour_status, then call diff_tour_show_review.`
 
-Version 0.1.28 regenerates semantic views produced before granular Class Diff
-markers were introduced. Class Diff declarations carry explicit New, Changed,
-Removed, and Context badges, while added and removed fields or methods are
-highlighted inside changed declarations. After upgrading, reopen or rebuild the
-review once; a new coding prompt is not required for previously recorded turns.
+Version 0.1.30 adds two-turn comparison to the redesigned **My branch** review.
+Select two completed snapshot-backed turns to generate one overall visual diff
+between their post-turn Git states. It also includes the granular Class Diff
+projection improvements introduced in recent builds. After upgrading, reopen or
+rebuild the review once; a new coding prompt is not required for existing turns.
 
 ## Verify the installation
 
