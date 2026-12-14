@@ -20,7 +20,7 @@ Download a prebuilt VSIX from the [latest GitHub Release](https://github.com/cre
 
 Available build:
 
-- macOS Apple Silicon: `vscode-diff-tour-0.1.32-macos-arm64.vsix`
+- macOS Apple Silicon: `vscode-diff-tour-0.1.33-macos-arm64.vsix`
 
 The VSIX contains a platform-specific Diff Tour executable. Do not install an artifact built for another operating system or architecture.
 
@@ -29,7 +29,7 @@ The VSIX contains a platform-specific Diff Tour executable. Do not install an ar
 1. Open VS Code.
 2. Open the Command Palette.
 3. Select **Extensions: Install from VSIX...**.
-4. Choose `vscode-diff-tour-0.1.32-macos-arm64.vsix`.
+4. Choose `vscode-diff-tour-0.1.33-macos-arm64.vsix`.
 5. Reload VS Code when prompted.
 6. Open the Git repository where you want to use Diff Tour.
 7. Open the Command Palette and run **Diff Tour: Open Dashboard in Browser**.
@@ -37,7 +37,7 @@ The VSIX contains a platform-specific Diff Tour executable. Do not install an ar
 You can also install from a terminal:
 
 ```bash
-code --install-extension /path/to/vscode-diff-tour-0.1.32-macos-arm64.vsix --force
+code --install-extension /path/to/vscode-diff-tour-0.1.33-macos-arm64.vsix --force
 ```
 
 The dashboard automatically prepares the local system map. Under **Agent capture**, select the button matching the coding agent used for this repository.
@@ -116,10 +116,9 @@ Diff Tour manages `.cursor/hooks.json`, `.cursor/mcp.json`, `.agents/skills/diff
 
 If the review does not appear, inspect **Output > Hooks**, confirm the MCP server is running, and ask: `Call diff_tour_status, then call diff_tour_show_review.`
 
-Version 0.1.32 correctly finishes a clean default-branch review with a
-**No changes** state instead of leaving the dashboard loading. It also retries
-temporary dashboard-state request failures and prevents an unrelated open pull
-request from changing the comparison base of the repository's default branch.
+Version 0.1.33 skips semantic codebase scans when the selected branch has no
+changed files. Clean default-branch reviews now finish immediately with a
+**No changes** state instead of blocking the dashboard during a redundant scan.
 
 ## Verify the installation
 
